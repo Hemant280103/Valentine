@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Priyanka ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  background: #f8c8dc;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* Floating Hearts */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  color: red;
+  font-size: 20px;
+  animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+/* Card */
+.card {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+  width: 350px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  position: relative;
+  z-index: 2;
+  margin: auto;
+  top: 20%;
+}
+
+button {
+  padding: 12px 24px;
+  font-size: 16px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  position: absolute;
+}
+
+#yes {
+  background: #ff4d6d;
+  color: white;
+  left: 120px;
+  bottom: 0;
+}
+
+#no {
+  background: #ddd;
+  left: 0;
+  top: 0;
+}
+
+/* Slideshow Page */
+.slideshow {
+  display: none;
+  text-align: center;
+  padding: 20px;
+}
+
+.slideshow img {
+  width: 280px;
+  height: 380px;
+  object-fit: cover;
+  border-radius: 15px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="proposal">
+  <h2>💖 Priyanka, will you be my Valentine? 💖</h2>
+  <div style="position:relative;height:100px;">
+    <button id="no">No</button>
+    <button id="yes" onclick="yesClicked()">Yes</button>
+  </div>
+</div>
+
+<!-- Love Page -->
+<div class="slideshow" id="lovePage">
+  <h1>She said YES 😍❤️</h1>
+
+  <p style="width:90%;margin:auto;font-size:18px;line-height:1.6;">
+    Since April 2020, distance tried to test us, life tried to separate us,
+    and even we lost each other twice… but somehow,
+    destiny kept bringing us back together.<br><br>
+
+    Maybe that’s because what we have isn’t temporary.
+    It’s not perfect, but it’s real.<br><br>
+
+    You are my world, my safest place, and my favourite person among everyone.
+    No matter how far the cities are, my heart has always chosen you.<br><br>
+
+    I miss you more than words can explain,
+    and I promise I will keep choosing you every single day.
+    I can’t wait to hold you again soon.<br><br>
+
+    Happy Valentine’s Day, my love.
+    This time, let’s make it forever. 💍❤️
+  </p>
+
+  <br>
+  <img id="slideImage" src="photo1.jpeg">
+</div>
+
+<script>
+
+/* Moving No Button */
+const noBtn = document.getElementById("no");
+noBtn.addEventListener("mouseover", () => {
+  const x = Math.random() * 250;
+  const y = Math.random() * 60;
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+});
+
+/* Floating Hearts */
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 15 + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 300);
+
+/* Yes Click */
+function yesClicked() {
+  document.getElementById("proposal").style.display = "none";
+  document.getElementById("lovePage").style.display = "block";
+}
+
+/* Slideshow */
+const images = ["photo1.jpeg", "photo2.jpeg", "photo3.jpeg"];
+let index = 0;
+
+setInterval(() => {
+  index = (index + 1) % images.length;
+  document.getElementById("slideImage").src = images[index];
+}, 3000);
+
+</script>
+
+</body>
+</html>
